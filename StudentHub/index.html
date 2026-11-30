@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <title>StudentHub | Student Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <span>Student<span class="logo-highlight">Hub</span></span>
+        </div>
+
+        <div class="sidebar-label">MENU</div>
+
+        <nav class="navigation">
+            <button class="nav-item active" data-page="dashboard">
+                <i class="fa-solid fa-house"></i> Dashboard
+            </button>
+
+            <button class="nav-item" data-page="tasks">
+                <i class="fa-solid fa-list-check"></i> Task Manager
+            </button>
+
+            <button class="nav-item" data-page="schedule">
+                <i class="fa-solid fa-calendar-days"></i> Class Schedule
+            </button>
+
+            <button class="nav-item" data-page="grades">
+                <i class="fa-solid fa-chart-column"></i> Grade Calculator
+            </button>
+
+            <button class="nav-item" data-page="notes">
+                <i class="fa-solid fa-note-sticky"></i> My Notes
+            </button>
+
+            <button class="nav-item" data-page="ai">
+                <i class="fa-solid fa-robot"></i> AI Assistant
+                <span class="new-tag">AI</span>
+            </button>
+
+            <button class="nav-item" data-page="sponsored">
+                <i class="fa-solid fa-rectangle-ad"></i> Sponsored
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <div class="upgrade-icon"><i class="fa-solid fa-star"></i></div>
+                <h4>Study smarter!</h4>
+                <p>Stay organized and achieve your academic goals.</p>
+                <button onclick="showPage('ai')">Explore AI</button>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div>
+                    <strong>Student User</strong>
+                    <small>My Workspace</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p id="pageSubtitle">Welcome back! Let's make today productive.</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="date-display">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+                <div class="top-avatar">S</div>
+            </div>
+        </header>
+
+        <div class="page-content">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+
+                <div class="welcome-banner">
+                    <div>
+                        <span class="eyebrow">YOUR PERSONAL STUDY SPACE</span>
+                        <h1>Welcome to <span>StudentHub!</span></h1>
+                        <p>Plan your day, manage your studies, and reach your goals.</p>
+                        <button class="primary-btn" onclick="showPage('tasks')">
+                            <i class="fa-solid fa-plus"></i> Add a Task
+                        </button>
+                    </div>
+
+                    <div class="banner-art">
+                        <i class="fa-solid fa-book-open"></i>
+                        <div class="floating-icon one"><i class="fa-solid fa-pencil"></i></div>
+                        <div class="floating-icon two"><i class="fa-solid fa-lightbulb"></i></div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Your Overview</h3>
+                        <p>Here's what's happening in your workspace.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card purple">
+                        <div class="stat-top">
+                            <span>Total Tasks</span>
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <h2 id="totalTasks">0</h2>
+                        <small>All your study tasks</small>
+                    </div>
+
+                    <div class="stat-card blue">
+                        <div class="stat-top">
+                            <span>Completed</span>
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h2 id="completedTasks">0</h2>
+                        <small>Tasks finished</small>
+                    </div>
+
+                    <div class="stat-card cyan">
+                        <div class="stat-top">
+                            <span>Classes</span>
+                            <i class="fa-solid fa-book"></i>
+                        </div>
+                        <h2 id="totalClasses">0</h2>
+                        <small>Saved class schedules</small>
+                    </div>
+
+                    <div class="stat-card pink">
+                        <div class="stat-top">
+                            <span>Notes</span>
+                            <i class="fa-solid fa-note-sticky"></i>
+                        </div>
+                        <h2 id="totalNotes">0</h2>
+                        <small>Your saved notes</small>
+                    </div>
+
+                </div>
+
+                <div class="dashboard-grid">
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Recent Tasks</h3>
+                                <p>Your latest activities</p>
+                            </div>
+                            <button class="text-btn" onclick="showPage('tasks')">View all</button>
+                        </div>
+                        <div id="dashboardTasks" class="activity-list"></div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Quick Actions</h3>
+                                <p>What would you like to do?</p>
+                            </div>
+                        </div>
+
+                        <div class="quick-actions">
+                            <button onclick="showPage('tasks')">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Add Task</span>
+                            </button>
+
+                            <button onclick="showPage('schedule')">
+                                <i class="fa-solid fa-calendar-plus"></i>
+                                <span>Add Class</span>
+                            </button>
+
+                            <button onclick="showPage('notes')">
+                                <i class="fa-solid fa-pen"></i>
+                                <span>Write Note</span>
+                            </button>
+
+                            <button onclick="showPage('ai')">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>Ask AI</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="panel progress-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Study Progress</h3>
+                            <p>Your task completion rate</p>
+                        </div>
+                        <strong id="progressText">0%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- TASK MANAGER -->
+            <section class="page" id="tasks">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Task Manager</h3>
+                        <p>Organize assignments, projects, and deadlines.</p>
+                    </div>
+                    <button class="primary-btn" onclick="openModal('taskModal')">
+                        <i class="fa-solid fa-plus"></i> Add Task
+                    </button>
+                </div>
+
+                <div class="filter-row">
+                    <input type="text" id="taskSearch" placeholder="Search tasks...">
+                    <select id="taskFilter">
+                        <option value="all">All Tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="task-list" id="taskList"></div>
+
+            </section>
+
+            <!-- CLASS SCHEDULE -->
+            <section class="page" id="schedule">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Class Schedule</h3>
+                        <p>Keep track of your classes and subjects.</p>
+                    </div>
+                    <button class="primary-btn" onclick="openModal('classModal')">
+                        <i class="fa-solid fa-plus"></i> Add Class
+                    </button>
+                </div>
+
+                <div class="schedule-grid" id="scheduleList"></div>
+
+            </section>
+
+            <!-- GRADE CALCULATOR -->
+            <section class="page" id="grades">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Grade Calculator</h3>
+                        <p>Monitor your academic performance.</p>
+                    </div>
+                    <button class="primary-btn" onclick="openModal('gradeModal')">
+                        <i class="fa-solid fa-plus"></i> Add Grade
+                    </button>
+                </div>
+
+                <div class="grade-summary">
+                    <div class="grade-circle">
+                        <div>
+                            <strong id="averageGrade">0%</strong>
+                            <small>Average</small>
+                        </div>
+                    </div>
+                    <div>
+                        <h3>Your Academic Performance</h3>
+                        <p>Calculate the average of your recorded scores.</p>
+                        <span class="grade-count" id="gradeCount">0 recorded grades</span>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Recorded Grades</h3>
+                    </div>
+                    <div id="gradeList"></div>
+                </div>
+
+            </section>
+
+            <!-- NOTES -->
+            <section class="page" id="notes">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>My Notes</h3>
+                        <p>Save important ideas, reminders, and lessons.</p>
+                    </div>
+                    <button class="primary-btn" onclick="openModal('noteModal')">
+                        <i class="fa-solid fa-plus"></i> Create Note
+                    </button>
+                </div>
+
+                <input type="text" id="noteSearch" class="search-input" placeholder="Search your notes...">
+
+                <div class="notes-grid" id="notesList"></div>
+
+            </section>
+
+            <!-- AI ASSISTANT -->
+            <section class="page" id="ai">
+
+                <div class="ai-hero">
+                    <div class="ai-icon"><i class="fa-solid fa-robot"></i></div>
+                    <span class="eyebrow">YOUR SMART STUDY PARTNER</span>
+                    <h1>Meet your <span>AI Assistant</span></h1>
+                    <p>Ask questions, understand difficult lessons, and get help with your studies.</p>
+                    <span class="demo-label"><i class="fa-solid fa-circle"></i> Demo mode available</span>
+                </div>
+
+                <div class="ai-layout">
+
+                    <div class="panel chat-panel">
+                        <div class="chat-heading">
+                            <div class="chat-avatar"><i class="fa-solid fa-robot"></i></div>
+                            <div>
+                                <strong>StudentHub AI</strong>
+                                <small><span class="online-dot"></span> Ready to help you</small>
+                            </div>
+                            <button class="clear-chat" onclick="clearChat()">
+                                <i class="fa-solid fa-trash"></i> Clear
+                            </button>
+                        </div>
+
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message bot-message">
+                                <div class="message-avatar"><i class="fa-solid fa-robot"></i></div>
+                                <div class="message-bubble">
+                                    Hello! I'm your StudentHub AI Assistant. What would you like to learn today?
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-area">
+                            <input type="text" id="aiInput" placeholder="Ask me anything about your studies...">
+                            <button id="sendAI" class="send-btn">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+
+                        <small class="chat-disclaimer">AI responses may need checking. Always verify important academic information.</small>
+                    </div>
+
+                    <div class="panel suggestions-panel">
+                        <h3>Try asking</h3>
+                        <p>Choose a sample question to get started.</p>
+
+                        <button class="suggestion" data-question="Explain HTML in simple terms.">
+                            <i class="fa-solid fa-code"></i>
+                            <span>Explain HTML</span>
+                        </button>
+
+                        <button class="suggestion" data-question="Give me five tips for effective studying.">
+                            <i class="fa-solid fa-book"></i>
+                            <span>Study tips</span>
+                        </button>
+
+                        <button class="suggestion" data-question="Create a simple reviewer about the water cycle.">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <span>Create a reviewer</span>
+                        </button>
+
+                        <button class="suggestion" data-question="Explain object-oriented programming with examples.">
+                            <i class="fa-solid fa-laptop-code"></i>
+                            <span>Programming help</span>
+                        </button>
+
+                        <button class="suggestion" data-question="Make a weekly study plan for a college student.">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>Study planner</span>
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- SPONSORED -->
+            <section class="page" id="sponsored">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Sponsored Corner</h3>
+                        <p>Discover sample products and services for students.</p>
+                    </div>
+                    <span class="sponsored-label">ADVERTISEMENT</span>
+                </div>
+
+                <div class="ad-banner">
+                    <div>
+                        <span class="eyebrow">STUDENTHUB PICKS</span>
+                        <h1>Make your study time <span>count.</span></h1>
+                        <p>Explore tools and resources that can support your learning journey.</p>
+                    </div>
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+
+                <div class="ads-grid">
+
+                    <div class="ad-card">
+                        <div class="ad-image purple-ad"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="ad-content">
+                            <span class="ad-tag">SAMPLE AD</span>
+                            <h3>Study Essentials</h3>
+                            <p>Keep your notes and school materials organized.</p>
+                            <button onclick="showAdInfo('Study Essentials')">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="ad-card">
+                        <div class="ad-image blue-ad"><i class="fa-solid fa-headphones"></i></div>
+                        <div class="ad-content">
+                            <span class="ad-tag">SAMPLE AD</span>
+                            <h3>Focus Audio</h3>
+                            <p>Discover music and audio ideas for focused study sessions.</p>
+                            <button onclick="showAdInfo('Focus Audio')">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="ad-card">
+                        <div class="ad-image pink-ad"><i class="fa-solid fa-laptop"></i></div>
+                        <div class="ad-content">
+                            <span class="ad-tag">SAMPLE AD</span>
+                            <h3>Digital Learning</h3>
+                            <p>Explore online learning resources and tutorials.</p>
+                            <button onclick="showAdInfo('Digital Learning')">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="ad-card">
+                        <div class="ad-image green-ad"><i class="fa-solid fa-pen-ruler"></i></div>
+                        <div class="ad-content">
+                            <span class="ad-tag">SAMPLE AD</span>
+                            <h3>Creative Supplies</h3>
+                            <p>Get inspired to create better school projects.</p>
+                            <button onclick="showAdInfo('Creative Supplies')">Learn More</button>
+                        </div>
+                    </div>
+
+                    <div class="ad-card">
+                        <div class="ad-image orange-ad"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="ad-content">
+                            <span class="ad-tag">SAMPLE AD</span>
+                            <h3>Online Courses</h3>
+                            <p>Explore additional learning opportunities.</p>
+                            <button onclick="showAdInfo('Online Courses')">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="ad-disclaimer">
+                    These are demonstration advertisements, not paid sponsorships.
+                    Replace them with authorized advertiser content if the app is used commercially.
+                </p>
+
+            </section>
+
+            <footer class="footer">
+                <p>© 2026 StudentHub. Your personal student assistant.</p>
+                <span>Learn • Organize • Achieve</span>
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<!-- TASK MODAL -->
+<div class="modal" id="taskModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h3 id="taskModalTitle">Add New Task</h3>
+            <button onclick="closeModal('taskModal')">&times;</button>
+        </div>
+
+        <form id="taskForm">
+            <input type="hidden" id="taskId">
+
+            <label>Task Title</label>
+            <input type="text" id="taskTitle" placeholder="Example: Finish research paper" required>
+
+            <label>Description</label>
+            <textarea id="taskDescription" placeholder="Task details..."></textarea>
+
+            <label>Due Date</label>
+            <input type="date" id="taskDue">
+
+            <label>Priority</label>
+            <select id="taskPriority">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <button type="submit" class="primary-btn full-btn">Save Task</button>
+        </form>
+    </div>
+</div>
+
+<!-- CLASS MODAL -->
+<div class="modal" id="classModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h3 id="classModalTitle">Add Class</h3>
+            <button onclick="closeModal('classModal')">&times;</button>
+        </div>
+
+        <form id="classForm">
+            <input type="hidden" id="classId">
+
+            <label>Subject Name</label>
+            <input type="text" id="className" placeholder="Example: Web Development" required>
+
+            <label>Instructor</label>
+            <input type="text" id="classInstructor" placeholder="Instructor name">
+
+            <label>Day</label>
+            <select id="classDay">
+                <option>Monday</option>
+                <option>Tuesday</option>
+                <option>Wednesday</option>
+                <option>Thursday</option>
+                <option>Friday</option>
+                <option>Saturday</option>
+                <option>Sunday</option>
+            </select>
+
+            <label>Start Time</label>
+            <input type="time" id="classStart" required>
+
+            <label>End Time</label>
+            <input type="time" id="classEnd" required>
+
+            <label>Room</label>
+            <input type="text" id="classRoom" placeholder="Example: Laboratory 2">
+
+            <button type="submit" class="primary-btn full-btn">Save Class</button>
+        </form>
+    </div>
+</div>
+
+<!-- GRADE MODAL -->
+<div class="modal" id="gradeModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h3>Add Grade</h3>
+            <button onclick="closeModal('gradeModal')">&times;</button>
+        </div>
+
+        <form id="gradeForm">
+            <label>Subject</label>
+            <input type="text" id="gradeSubject" placeholder="Example: Programming 2" required>
+
+            <label>Score (%)</label>
+            <input type="number" id="gradeScore" min="0" max="100" step="0.01" placeholder="Example: 90" required>
+
+            <button type="submit" class="primary-btn full-btn">Save Grade</button>
+        </form>
+    </div>
+</div>
+
+<!-- NOTE MODAL -->
+<div class="modal" id="noteModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h3 id="noteModalTitle">Create Note</h3>
+            <button onclick="closeModal('noteModal')">&times;</button>
+        </div>
+
+        <form id="noteForm">
+            <input type="hidden" id="noteId">
+
+            <label>Note Title</label>
+            <input type="text" id="noteTitle" placeholder="Example: HTML Reviewer" required>
+
+            <label>Content</label>
+            <textarea id="noteContent" rows="7" placeholder="Write your notes here..." required></textarea>
+
+            <button type="submit" class="primary-btn full-btn">Save Note</button>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
